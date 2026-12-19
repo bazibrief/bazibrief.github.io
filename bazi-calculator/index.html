@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free BaZi Calculator — Four Pillars &amp; True Solar Time</title>
+<meta name="description" content="Free BaZi calculator with true solar time: enter your birth date, time, and place to get Four Pillars, day master, and five-element counts. No sign-up.">
+<link rel="canonical" href="https://bazibrief.github.io/bazi-calculator/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b33a2b'/%3E%3Ctext x='32' y='47' font-size='40' text-anchor='middle' fill='%23fff7ec' font-family='serif'%3E%E5%85%AB%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free BaZi Calculator — Four Pillars &amp; True Solar Time">
+<meta property="og:description" content="Enter your birth details to get a calibrated BaZi chart: Four Pillars, day master, five-element counts, and a printed true solar time receipt.">
+<meta property="og:url" content="https://bazibrief.github.io/bazi-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --paper:#f5efe3; --paper-2:#fbf7ef; --paper-3:#fffaf2;
+    --ink:#211b15; --ink-2:#3b3127; --muted:#6d6254; --faint:#8c8172;
+    --line:#d8cdb9; --line-strong:#b9ab92;
+    --seal:#b33a2b; --seal-dark:#8d2a20; --gold:#c39a54;
+    --night:#1b1713; --night-2:#27201a;
+    --wood:#5c7a4b; --fire:#b33a2b; --earth:#9a7b4f; --metal:#7c766c; --water:#3d5b76;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(33,27,21,.06),0 22px 48px -22px rgba(33,27,21,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font:17px/1.65 var(--sans);
+    background:
+      radial-gradient(1100px 560px at 88% -8%,rgba(179,58,43,.09),transparent 62%),
+      radial-gradient(900px 520px at -8% 14%,rgba(195,154,84,.12),transparent 56%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--seal-dark); text-decoration-thickness:1px; text-underline-offset:3px}
+  a:hover{color:var(--seal)}
+  img,svg{max-width:100%}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  .skip{position:absolute; left:-999px; top:0; background:var(--ink); color:var(--paper-3); padding:10px 14px; z-index:100}
+  .skip:focus{left:12px; top:12px}
+  .cjk{font-family:var(--serif); font-weight:600}
+
+  /* Header */
+  .site-header{position:sticky; top:0; z-index:50; background:rgba(245,239,227,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(216,205,185,.75)}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:13px 0}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink)}
+  .seal{width:36px; height:36px; border-radius:9px; background:var(--seal); color:#fff7ec; display:grid; place-items:center; font-family:var(--serif); font-size:20px; font-weight:700; line-height:1; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 5px 12px -6px rgba(179,58,43,.7)}
+  .brand-name{font-family:var(--serif); font-size:1.28rem; font-weight:700; letter-spacing:-.01em}
+  .nav-links{display:flex; align-items:center; gap:30px}
+  .nav-links a{color:var(--ink-2); text-decoration:none; font-size:.93rem; font-weight:500}
+  .nav-links a:hover{color:var(--seal)}
+  .nav-right{display:flex; align-items:center; gap:12px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:999px; font-size:.96rem; font-weight:600; line-height:1.2; text-decoration:none; border:1px solid transparent; transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease; white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--seal); color:#fffaf3; box-shadow:0 10px 22px -10px rgba(179,58,43,.75)}
+  .btn-primary:hover{background:var(--seal-dark); color:#fffaf3}
+  .btn-ghost{background:rgba(255,255,255,.32); border-color:var(--line-strong); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink-2); background:var(--paper-3); color:var(--ink)}
+  .btn-sm{padding:10px 17px; font-size:.89rem}
+  .mobile-menu{display:none; position:relative}
+  .mobile-menu summary{list-style:none; cursor:pointer; padding:8px 14px; border:1px solid var(--line-strong); border-radius:999px; font-size:.88rem; font-weight:600; color:var(--ink-2); user-select:none}
+  .mobile-menu summary::-webkit-details-marker{display:none}
+  .menu-panel{position:absolute; right:0; top:calc(100% + 10px); width:224px; background:var(--paper-3); border:1px solid var(--line); border-radius:14px; padding:8px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:2px}
+  .menu-panel a{padding:9px 12px; border-radius:9px; text-decoration:none; color:var(--ink-2); font-size:.93rem; font-weight:500}
+  .menu-panel a:hover{background:rgba(179,58,43,.08); color:var(--seal-dark)}
+  .menu-panel a.menu-cta{margin-top:4px; background:var(--seal); color:#fffaf3; text-align:center}
+
+  /* Hero */
+  .hero{padding:72px 0 40px}
+  .hero-grid{display:grid; grid-template-columns:1.03fr .97fr; gap:56px; align-items:center}
+  .badge{display:inline-flex; align-items:center; gap:9px; padding:7px 14px 7px 11px; border-radius:999px; border:1px solid rgba(179,58,43,.26); background:rgba(179,58,43,.07); color:var(--seal-dark); font-size:.79rem; font-weight:600; letter-spacing:.02em}
+  .badge i{width:7px; height:7px; border-radius:50%; background:var(--seal); box-shadow:0 0 0 4px rgba(179,58,43,.14)}
+  h1{font-family:var(--serif); font-size:clamp(2.35rem,4.1vw,3.1rem); line-height:1.06; letter-spacing:-.035em; font-weight:700; margin:22px 0 20px}
+  h1 em{display:block; font-style:italic; font-weight:500; color:var(--seal); letter-spacing:-.025em; font-size:.94em; line-height:1.08}
+  .lead{font-size:1.1rem; line-height:1.68; color:var(--ink-2); max-width:35em; margin:0 0 28px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
+  .hero-notes{list-style:none; display:flex; flex-wrap:wrap; gap:8px 20px; padding:0; margin:22px 0 0; font-size:.85rem; color:var(--muted)}
+  .hero-notes li{display:flex; align-items:center; gap:7px}
+  .hero-notes li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--gold)}
+  .hero-note-link{margin:26px 0 0; font-size:.9rem; color:var(--muted)}
+  .hero-note-link a{font-weight:600}
+
+  /* Preview card */
+  .preview{position:relative; width:100%}
+  .preview-shadow{position:absolute; inset:14px -6px -10px 10px; background:var(--paper-2); border:1px solid var(--line); border-radius:22px; transform:rotate(1.6deg); opacity:.75}
+  .preview-card{position:relative; background:var(--paper-3); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); overflow:hidden; transform:rotate(-.35deg)}
+  .preview-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+  .live-dot{display:inline-flex; align-items:center; gap:8px; font:600 10px/1.3 var(--mono); letter-spacing:.11em; color:var(--muted)}
+  .live-dot i{width:6px; height:6px; border-radius:50%; background:var(--seal); box-shadow:0 0 0 3px rgba(179,58,43,.16)}
+  .corrected{font:700 9.5px/1 var(--mono); letter-spacing:.12em; color:var(--seal-dark); background:rgba(179,58,43,.09); border:1px solid rgba(179,58,43,.25); padding:5px 8px; border-radius:999px}
+  .details-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:14px 18px; border-bottom:1px solid var(--line)}
+  .field-label{display:block; font:600 9px/1.4 var(--mono); letter-spacing:.13em; color:var(--faint); margin-bottom:3px}
+  .field-value{display:block; font-size:.9rem; font-weight:600; color:var(--ink)}
+  .pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:16px 18px 14px}
+  .pillar{border:1px solid var(--line); border-radius:12px; padding:10px 4px 9px; text-align:center; background:var(--paper-2)}
+  .pillar.day{border-color:rgba(179,58,43,.52); background:#fff9f0; box-shadow:inset 0 0 0 1px rgba(179,58,43,.08)}
+  .pillar-label{display:block; font:600 8.5px/1.3 var(--mono); letter-spacing:.13em; color:var(--faint); text-transform:uppercase; margin-bottom:5px}
+  .pillar .hanzi{display:block; font-family:var(--serif); font-size:clamp(1.5rem,2.3vw,1.95rem); font-weight:700; line-height:1.12; color:var(--ink); letter-spacing:.02em}
+  .pillar .pinyin{display:block; font:500 10px/1.5 var(--mono); color:var(--muted); margin-top:4px}
+  .pillar .god{display:block; font-size:10px; line-height:1.35; color:var(--muted); margin-top:2px}
+  .shift-strip{margin:0 18px 14px; padding:10px 12px; border:1px solid rgba(179,58,43,.2); background:rgba(179,58,43,.055); border-radius:12px}
+  .shift-tag{display:block; font:700 9px/1.3 var(--mono); letter-spacing:.11em; color:var(--seal-dark); margin-bottom:4px}
+  .shift-line{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; font-size:.79rem; color:var(--ink-2)}
+  .shift-line strong{font-weight:700; color:var(--ink)}
+  .shift-line .han-inline{font-family:var(--serif); font-weight:700; font-size:.92rem}
+  .shift-line .arrow{color:var(--seal); font-weight:700}
+  .elements{padding:0 18px 16px}
+  .elements-head{display:flex; justify-content:space-between; gap:8px; font:600 8.5px/1.4 var(--mono); letter-spacing:.12em; color:var(--faint); margin-bottom:9px}
+  .el-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+  .el-name{display:block; font:600 8.5px/1.3 var(--mono); letter-spacing:.08em; color:var(--muted); text-transform:uppercase}
+  .el-count{display:block; font-family:var(--serif); font-size:1.2rem; font-weight:700; line-height:1.25; color:var(--ink)}
+  .el-track{display:block; height:5px; border-radius:99px; background:var(--line); margin-top:4px; overflow:hidden}
+  .el-track i{display:block; height:100%; border-radius:99px}
+  .el-wood .el-track i{background:var(--wood)} .el-fire .el-track i{background:var(--fire)}
+  .el-earth .el-track i{background:var(--earth)} .el-metal .el-track i{background:var(--metal)} .el-water .el-track i{background:var(--water)}
+  .preview-foot{border-top:1px solid var(--line); padding:10px 18px; font-size:10.5px; line-height:1.5; color:var(--muted); background:rgba(216,205,185,.16)}
+
+  /* Sections */
+  .section{padding:82px 0}
+  .section-head{max-width:720px; margin:0 auto 46px; text-align:center}
+  .eyebrow{display:block; font:700 .74rem/1.4 var(--mono); letter-spacing:.17em; text-transform:uppercase; color:var(--seal); margin-bottom:10px}
+  .section-head h2{font-family:var(--serif); font-size:clamp(2rem,3.5vw,2.85rem); line-height:1.12; letter-spacing:-.028em; margin:0 0 14px; font-weight:700}
+  .section-lead{margin:0; color:var(--muted); font-size:1.04rem; line-height:1.7}
+  .section-note{text-align:center; margin:34px auto 0; color:var(--muted); font-size:.96rem; max-width:640px}
+  .section-note a{font-weight:600}
+
+  .features-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:rgba(251,247,239,.74); border:1px solid var(--line); border-radius:16px; padding:24px 24px 26px; transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .card:hover{transform:translateY(-2px); border-color:var(--line-strong); box-shadow:0 18px 36px -24px rgba(33,27,21,.45)}
+  .icon{width:42px; height:42px; border-radius:11px; display:grid; place-items:center; background:rgba(179,58,43,.075); border:1px solid rgba(179,58,43,.2); color:var(--seal-dark); font-family:var(--serif); font-size:1.15rem; font-weight:700; margin-bottom:16px}
+  .card h3{font-family:var(--serif); font-size:1.22rem; line-height:1.25; letter-spacing:-.01em; margin:0 0 8px; font-weight:700}
+  .card p{margin:0; color:var(--muted); font-size:.94rem; line-height:1.68}
+
+  /* Personas */
+  .band{background:linear-gradient(180deg,rgba(33,27,21,.035),rgba(33,27,21,.02)); border-top:1px solid rgba(216,205,185,.7); border-bottom:1px solid rgba(216,205,185,.7)}
+  .personas-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .persona{background:var(--paper-3); border:1px solid var(--line); border-radius:16px; padding:22px 20px 24px}
+  .persona .glyph{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-family:var(--serif); font-size:1.14rem; font-weight:700; color:var(--seal-dark); background:rgba(179,58,43,.07); border:1px solid rgba(179,58,43,.2); margin-bottom:14px}
+  .persona h3{font-family:var(--serif); font-size:1.08rem; letter-spacing:-.005em; margin:0 0 7px; font-weight:700}
+  .persona p{margin:0; font-size:.9rem; line-height:1.66; color:var(--muted)}
+
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; position:relative}
+  .step{padding:0 4px}
+  .step-top{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+  .step-num{font-family:var(--serif); font-size:2.35rem; font-weight:700; line-height:1; color:var(--seal); letter-spacing:-.03em}
+  .step-line{flex:1; height:1px; background:linear-gradient(90deg,var(--line-strong),transparent)}
+  .step h3{font-family:var(--serif); font-size:1.24rem; margin:0 0 8px; font-weight:700; letter-spacing:-.01em}
+  .step p{margin:0; color:var(--muted); font-size:.95rem; line-height:1.7}
+
+  /* Showcase (dark) */
+  .showcase{background:radial-gradient(780px 420px at 85% 0%,rgba(179,58,43,.24),transparent 62%),radial-gradient(640px 380px at 0% 100%,rgba(195,154,84,.12),transparent 60%),var(--night); color:var(--paper); padding:88px 0}
+  .showcase .eyebrow{color:#d8a45c}
+  .showcase .section-head h2{color:#fbf4e8}
+  .showcase .section-lead{color:rgba(245,239,227,.68)}
+  .show-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .show-card{display:flex; flex-direction:column; background:rgba(255,250,240,.055); border:1px solid rgba(245,239,227,.13); border-radius:18px; padding:20px 18px 20px; min-height:252px}
+  .show-card h3{font-family:var(--serif); font-size:1.12rem; margin:0 0 14px; color:#fbf4e8; font-weight:600; letter-spacing:.01em}
+  .show-card p{margin:12px 0 0; font-size:.84rem; line-height:1.62; color:rgba(245,239,227,.66)}
+  .show-card a{color:#eab98a}
+  .show-card a:hover{color:#fff3df}
+  .mini-pillars{display:grid; grid-template-columns:repeat(2,1fr); gap:7px}
+  .mini-pillar{border:1px solid rgba(245,239,227,.13); border-radius:10px; padding:8px 6px; text-align:center; background:rgba(0,0,0,.14)}
+  .mini-pillar .mh{display:block; font-family:var(--serif); font-size:1.34rem; font-weight:700; line-height:1.15; color:#fbf4e8}
+  .mini-pillar .mp{display:block; font:500 8.5px/1.4 var(--mono); color:rgba(245,239,227,.57); margin-top:2px}
+  .mini-pillar .mg{display:block; font-size:9px; line-height:1.35; color:rgba(245,239,227,.48); margin-top:1px}
+  .show-el-line{display:grid; grid-template-columns:52px 1fr 18px; align-items:center; gap:9px; padding:5px 0; font-size:11.5px; color:rgba(245,239,227,.74)}
+  .show-el-line .track{height:5px; border-radius:99px; background:rgba(245,239,227,.12); overflow:hidden}
+  .show-el-line .track i{display:block; height:100%; border-radius:99px}
+  .show-el-line b{font-family:var(--serif); font-size:13px; font-weight:700; color:#fbf4e8; text-align:right}
+  .se-wood i{background:#87a873} .se-fire i{background:#d25a48} .se-earth i{background:#c39a54} .se-metal i{background:#c7c0b4} .se-water i{background:#7ba2c4}
+  .time-big{display:flex; align-items:center; gap:10px; font-family:var(--serif); font-size:1.72rem; font-weight:700; line-height:1.1; color:#fbf4e8; letter-spacing:-.01em; margin:4px 0 6px}
+  .time-big span.arrow{color:#d25a48; font-size:1.25rem}
+  .time-sub{font:600 9px/1.4 var(--mono); letter-spacing:.11em; color:rgba(245,239,227,.5); text-transform:uppercase}
+  .year-han{display:block; font-family:var(--serif); font-size:2.1rem; font-weight:700; line-height:1.1; color:#fbf4e8}
+  .year-pin{display:block; font:500 10px/1.5 var(--mono); color:rgba(245,239,227,.58); margin-top:3px}
+  .show-note{text-align:center; margin:34px auto 0; font-size:.9rem; color:rgba(245,239,227,.62); max-width:720px}
+  .show-note a{color:#eab98a; font-weight:600}
+  .show-fine{margin:14px auto 0; text-align:center; font-size:.78rem; color:rgba(245,239,227,.42)}
+
+  /* Final CTA */
+  .cta-section{padding:84px 0}
+  .cta-band{position:relative; overflow:hidden; text-align:center; background:linear-gradient(135deg,#fbf5ea 0%,#f2e6d3 100%); border:1px solid var(--line); border-radius:26px; padding:58px 32px 54px; box-shadow:var(--shadow)}
+  .cta-band::before,.cta-band::after{content:""; position:absolute; border-radius:50%; pointer-events:none}
+  .cta-band::before{width:260px; height:260px; right:-90px; top:-120px; background:radial-gradient(circle,rgba(179,58,43,.14),transparent 68%)}
+  .cta-band::after{width:220px; height:220px; left:-90px; bottom:-110px; background:radial-gradient(circle,rgba(195,154,84,.22),transparent 68%)}
+  .cta-inner{position:relative; z-index:1; max-width:720px; margin:0 auto}
+  .cta-stamp{width:46px; height:46px; border-radius:10px; margin:0 auto 18px; display:grid; place-items:center; border:2px solid rgba(179,58,43,.65); color:var(--seal); font-family:var(--serif); font-size:1.25rem; font-weight:700; transform:rotate(-3deg); background:rgba(255,250,242,.6)}
+  .cta-band h2{font-family:var(--serif); font-size:clamp(2rem,3.6vw,2.75rem); line-height:1.12; letter-spacing:-.028em; margin:0 0 14px; font-weight:700}
+  .cta-band p{margin:0 auto 26px; max-width:36em; color:var(--ink-2); font-size:1.02rem; line-height:1.7}
+  .cta-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
+  .cta-fine{margin:20px 0 0; font-size:.82rem; color:var(--muted)}
+
+  /* Footer */
+  .site-footer{background:#17130f; color:rgba(245,239,227,.68); padding:54px 0 28px; font-size:.9rem}
+  .footer-grid{display:grid; grid-template-columns:1.7fr .8fr .8fr; gap:40px}
+  .footer-brand .brand{color:#fbf4e8; margin-bottom:14px}
+  .footer-brand p{margin:0; max-width:34em; line-height:1.7; color:rgba(245,239,227,.58)}
+  .footer-col h3{font:700 .72rem/1.4 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:rgba(245,239,227,.45); margin:0 0 14px}
+  .footer-col ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px}
+  .footer-col a{color:rgba(245,239,227,.76); text-decoration:none}
+  .footer-col a:hover{color:#fff6e8; text-decoration:underline; text-underline-offset:3px}
+  .footer-bottom{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid rgba(245,239,227,.12); margin-top:38px; padding-top:20px; font-size:.79rem; color:rgba(245,239,227,.42)}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; gap:46px}
+    .preview{max-width:640px; margin:0 auto}
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .personas-grid{grid-template-columns:repeat(2,1fr)}
+    .show-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1.4fr 1fr 1fr; gap:28px}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .mobile-menu{display:block}
+    .header-cta{display:none}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding:46px 0 30px}
+    .section{padding:62px 0}
+    .showcase{padding:66px 0}
+    .cta-section{padding:62px 0}
+    h1{font-size:clamp(2.25rem,10.8vw,3rem)}
+    .lead{font-size:1.02rem}
+    .preview-card{transform:none}
+    .preview-shadow{display:none}
+    .pillars{grid-template-columns:repeat(2,1fr)}
+    .features-grid,.personas-grid,.show-grid,.steps{grid-template-columns:1fr}
+    .steps{gap:26px}
+    .show-card{min-height:0}
+    .cta-band{padding:42px 20px 40px; border-radius:20px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-brand{grid-column:1/-1}
+    .footer-bottom{flex-direction:column; align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.card{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="https://bazibrief.com/" aria-label="BaZi Brief home">
+      <span class="seal" aria-hidden="true">八</span>
+      <span class="brand-name">BaZi Brief</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#sample-chart">Sample chart</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm header-cta" href="https://bazibrief.com/">Get your free chart</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#sample-chart">Sample chart</a>
+          <a class="menu-cta" href="https://bazibrief.com/">Get your free chart</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i aria-hidden="true"></i>Free chart · No sign-up · True solar time</span>
+        <h1>Free BaZi Calculator<em>Four Pillars, calibrated.</em></h1>
+        <p class="lead">Enter your birth date, clock time, and place. See your Four Pillars, day master, and five-element counts in seconds — computed from the same calendar rules every time, with true solar time built in. No account, no chat, no guesswork.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://bazibrief.com/">Open the BaZi calculator →</a>
+          <a class="btn btn-ghost" href="https://bazibrief.com/sample-brief">Preview a sample brief</a>
+        </div>
+        <ul class="hero-notes">
+          <li>Free chart, no account</li>
+          <li>Every correction printed</li>
+          <li>A4 brief is one-time $14.90</li>
+        </ul>
+        <p class="hero-note-link">Planning ahead? <a href="https://bazibrief.com/2027-fire-goat">Read the 2027 Fire Goat solar calendar →</a></p>
+      </div>
+
+      <div class="preview" aria-label="Sample BaZi chart preview">
+        <div class="preview-shadow" aria-hidden="true"></div>
+        <div class="preview-card">
+          <div class="preview-top">
+            <span class="live-dot"><i aria-hidden="true"></i>LIVE SAMPLE · 1990-07-14 · LONDON</span>
+            <span class="corrected">CORRECTED</span>
+          </div>
+          <div class="details-row">
+            <div><span class="field-label">DATE</span><span class="field-value">14 Jul 1990</span></div>
+            <div><span class="field-label">CLOCK TIME</span><span class="field-value">11:30</span></div>
+            <div><span class="field-label">BIRTHPLACE</span><span class="field-value">London, GB</span></div>
+          </div>
+          <div class="pillars">
+            <div class="pillar">
+              <span class="pillar-label">Year</span>
+              <span class="hanzi" lang="zh-Hans">庚午</span>
+              <span class="pinyin">gēng wǔ</span>
+              <span class="god">Horse · Friend</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar-label">Month</span>
+              <span class="hanzi" lang="zh-Hans">癸未</span>
+              <span class="pinyin">guǐ wèi</span>
+              <span class="god">Goat · Hurting Officer</span>
+            </div>
+            <div class="pillar day">
+              <span class="pillar-label">Day</span>
+              <span class="hanzi" lang="zh-Hans">庚辰</span>
+              <span class="pinyin">gēng chén</span>
+              <span class="god">Dragon · Day Master</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar-label">Hour</span>
+              <span class="hanzi" lang="zh-Hans">辛巳</span>
+              <span class="pinyin">xīn sì</span>
+              <span class="god">Snake · Rob Wealth</span>
+            </div>
+          </div>
+          <div class="shift-strip">
+            <span class="shift-tag">HOUR PILLAR SHIFTED · −66 MIN</span>
+            <span class="shift-line">Clock <strong>11:30</strong> <span class="han-inline" lang="zh-Hans">壬午</span> <span class="arrow">→</span> True solar <strong>10:24</strong> <span class="han-inline" lang="zh-Hans">辛巳</span></span>
+          </div>
+          <div class="elements">
+            <div class="elements-head"><span>FIVE ELEMENTS · VISIBLE CHARACTERS</span><span>8 TOTAL</span></div>
+            <div class="el-grid">
+              <div class="el-wood"><span class="el-name">Wood</span><span class="el-count">0</span><span class="el-track"><i style="width:0%"></i></span></div>
+              <div class="el-fire"><span class="el-name">Fire</span><span class="el-count">2</span><span class="el-track"><i style="width:67%"></i></span></div>
+              <div class="el-earth"><span class="el-name">Earth</span><span class="el-count">2</span><span class="el-track"><i style="width:67%"></i></span></div>
+              <div class="el-metal"><span class="el-name">Metal</span><span class="el-count">3</span><span class="el-track"><i style="width:100%"></i></span></div>
+              <div class="el-water"><span class="el-name">Water</span><span class="el-count">1</span><span class="el-track"><i style="width:33%"></i></span></div>
+            </div>
+          </div>
+          <div class="preview-foot">Rendered from the engine's sample chart. Counts describe the eight visible characters only, not the strength or balance of the chart.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core strengths</span>
+        <h2>A chart you can check, line by line.</h2>
+        <p class="section-lead">No black box and no horoscope filler. The calculator shows its work, and the optional brief is written from exactly the same chart.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">時</div>
+          <h3>True solar time, every time</h3>
+          <p>Clock time is not solar time. The calculator applies the UTC offset, the city's longitude, and the equation of time, then prints the shift. In the sample above, 11:30 becomes 10:24 and the hour pillar changes with it.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">算</div>
+          <h3>Deterministic, not a chat</h3>
+          <p>The same birth moment produces the same pillars on every run. Nothing is improvised, nothing drifts between refreshes, and the report is fixed at generation.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">無</div>
+          <h3>No account to start</h3>
+          <p>Open the free calculator and see your Four Pillars, day master, and element counts without signing up. If you buy the brief, delivery is by email with a private signed link.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">五</div>
+          <h3>Elements, kept honest</h3>
+          <p>Counts cover the eight visible characters only. They show where each element sits without pretending a raw count is the whole story of chart strength.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">卷</div>
+          <h3>A brief worth keeping</h3>
+          <p>The $14.90 report is six chapters written from your corrected chart — character and elements, chart anatomy, ten luck cycles, and more — laid out as a print-ready A4 dossier with a seven-day refund.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">法</div>
+          <h3>Rules you can audit</h3>
+          <p>The BaZi year opens at the exact Li Chun instant from an ephemeris, the 23:00 day boundary is stated outright, and each step is documented. <a href="https://bazibrief.com/methodology">Read the calculation methodology</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="who-for">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who it's for</span>
+        <h2>What people use it for</h2>
+        <p class="section-lead">A free chart is useful at very different depths. Start wherever you are.</p>
+      </div>
+      <div class="personas-grid">
+        <article class="persona">
+          <div class="glyph" aria-hidden="true">初</div>
+          <h3>The curious beginner</h3>
+          <p>I keep seeing terms like day master and five elements. I want to see my own chart once, in plain English, without handing over an account.</p>
+        </article>
+        <article class="persona">
+          <div class="glyph" aria-hidden="true">學</div>
+          <h3>The self-study student</h3>
+          <p>I'm learning how the calendar works and want to check the UTC offset, longitude correction, and equation of time for my own birthplace.</p>
+        </article>
+        <article class="persona">
+          <div class="glyph" aria-hidden="true">文</div>
+          <h3>The culture reader</h3>
+          <p>I study Chinese classics or want to understand a friend's reading with real terminology, not vague horoscope copy.</p>
+        </article>
+        <article class="persona">
+          <div class="glyph" aria-hidden="true">行</div>
+          <h3>The forward planner</h3>
+          <p>I'm curious how the 2027 Fire Goat year meets my own branches, and I want a dated map before making plans.</p>
+        </article>
+      </div>
+      <p class="section-note">New to the vocabulary? Start with <a href="https://bazibrief.com/bazi-reading">what a BaZi reading actually covers →</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three simple steps</h2>
+        <p class="section-lead">One birth record in, one calibrated chart out.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-top"><span class="step-num">01</span><span class="step-line" aria-hidden="true"></span></div>
+          <h3>Enter the birth record</h3>
+          <p>Open the free BaZi calculator and enter the date, clock time, and birthplace exactly as written on the record. A city lookup resolves the place to its time zone and longitude.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">02</span><span class="step-line" aria-hidden="true"></span></div>
+          <h3>Read the calibrated chart</h3>
+          <p>See the four pillars, day master, five-element counts, and the true solar time receipt. Every correction is printed, so the math can be checked instead of taken on faith.</p>
+        </article>
+        <article class="step">
+          <div class="step-top"><span class="step-num">03</span><span class="step-line" aria-hidden="true"></span></div>
+          <h3>Go deeper if you want</h3>
+          <p>Keep the free chart, or unlock the six-chapter A4 brief for <a href="https://bazibrief.com/pricing">$14.90 one-time</a>. It is written from the same chart — paying does not recompute it. <a href="https://bazibrief.com/sample-brief">Preview the sample brief</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" id="sample-chart">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">From the engine</span>
+        <h2>One chart, four ways to read it</h2>
+        <p class="section-lead">Every number below is rendered from the calculator's sample chart for 14 July 1990, 11:30, London — the same result you would get in the free tool.</p>
+      </div>
+      <div class="show-grid">
+        <article class="show-card">
+          <h3>Four Pillars</h3>
+          <div class="mini-pillars">
+            <div class="mini-pillar"><span class="mh" lang="zh-Hans">庚午</span><span class="mp">gēng wǔ</span><span class="mg">Horse · Friend</span></div>
+            <div class="mini-pillar"><span class="mh" lang="zh-Hans">癸未</span><span class="mp">guǐ wèi</span><span class="mg">Goat · Hurting Officer</span></div>
+            <div class="mini-pillar"><span class="mh" lang="zh-Hans">庚辰</span><span class="mp">gēng chén</span><span class="mg">Dragon · Day Master</span></div>
+            <div class="mini-pillar"><span class="mh" lang="zh-Hans">辛巳</span><span class="mp">xīn sì</span><span class="mg">Snake · Rob Wealth</span></div>
+          </div>
+          <p>Year, month, day, and hour — each with pinyin, animal, and ten god. <a href="https://bazibrief.com/blog/what-is-a-bazi-chart">What is a BaZi chart?</a></p>
+        </article>
+        <article class="show-card">
+          <h3>Five Elements</h3>
+          <div aria-label="Visible element counts: Wood 0, Fire 2, Earth 2, Metal 3, Water 1">
+            <div class="show-el-line se-wood"><span>Wood</span><span class="track"><i style="width:0%"></i></span><b>0</b></div>
+            <div class="show-el-line se-fire"><span>Fire</span><span class="track"><i style="width:67%"></i></span><b>2</b></div>
+            <div class="show-el-line se-earth"><span>Earth</span><span class="track"><i style="width:67%"></i></span><b>2</b></div>
+            <div class="show-el-line se-metal"><span>Metal</span><span class="track"><i style="width:100%"></i></span><b>3</b></div>
+            <div class="show-el-line se-water"><span>Water</span><span class="track"><i style="width:33%"></i></span><b>1</b></div>
+          </div>
+          <p>Visible characters only, out of eight. No subjective strength labels dressed up as math.</p>
+        </article>
+        <article class="show-card">
+          <h3>True Solar Time</h3>
+          <div class="time-big">11:30 <span class="arrow">→</span> 10:24</div>
+          <span class="time-sub">Clock time → True solar time</span>
+          <p>London, 14 Jul 1990. GMT+1, longitude −60.5 min, equation of time −5.7 min: −66 min in total, with the hour pillar shifted from 壬午 to 辛巳.</p>
+        </article>
+        <article class="show-card">
+          <h3>2027 Fire Goat</h3>
+          <span class="year-han" lang="zh-Hans">丁未</span>
+          <span class="year-pin">dīng wèi · Ding Wei</span>
+          <p>In the sample chart, the Wei year combines with the Wu branch: fire is reinforced in 2027. <a href="https://bazibrief.com/2027-fire-goat">Open the 2027 Fire Goat guide →</a></p>
+        </article>
+      </div>
+      <p class="show-note">Reading up on the basics? <a href="https://bazibrief.com/blog/what-is-a-bazi-chart">What is a BaZi chart?</a> and <a href="https://bazibrief.com/blog/chinese-zodiac-vs-bazi">Chinese zodiac vs BaZi</a> explain the difference between the twelve animals and the four pillars.</p>
+      <p class="show-fine">Sample data only — your chart will differ. All values above are produced by the BaZi Brief engine.</p>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cta-inner">
+          <div class="cta-stamp" aria-hidden="true">命</div>
+          <h2>Ready to see your own chart?</h2>
+          <p>Enter your birth date, time, and place. The Four Pillars, day master, five-element counts, and true solar time receipt are free — no account, no email. The six-chapter A4 brief is there only if you want it.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://bazibrief.com/">Calculate my free chart →</a>
+            <a class="btn btn-ghost" href="https://bazibrief.com/sample-brief">See the sample brief</a>
+          </div>
+          <p class="cta-fine">Free chart · No sign-up · One-time $14.90 brief with a seven-day refund, written from the same chart</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="https://bazibrief.com/" aria-label="BaZi Brief home">
+          <span class="seal" aria-hidden="true">八</span>
+          <span class="brand-name">BaZi Brief</span>
+        </a>
+        <p>A zero-login BaZi calculator with true solar time, a deterministic chart engine, and an optional print-ready A4 brief. Every correction is printed; the same birth moment always produces the same chart.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="https://bazibrief.com/">Free BaZi calculator</a></li>
+          <li><a href="https://bazibrief.com/sample-brief">Sample brief</a></li>
+          <li><a href="https://bazibrief.com/pricing">Pricing</a></li>
+          <li><a href="https://bazibrief.com/methodology">Methodology</a></li>
+          <li><a href="https://bazibrief.com/mcp">MCP endpoint</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="https://bazibrief.com/bazi-reading">BaZi reading explained</a></li>
+          <li><a href="https://bazibrief.com/2027-fire-goat">2027 Fire Goat year</a></li>
+          <li><a href="https://bazibrief.com/blog/what-is-a-bazi-chart">What is a BaZi chart?</a></li>
+          <li><a href="https://bazibrief.com/blog/chinese-zodiac-vs-bazi">Chinese zodiac vs BaZi</a></li>
+          <li><a href="https://bazibrief.com/blog">All articles</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BaZi Brief. A cultural and self-reflection tool — not medical, legal, or financial advice.</span>
+      <span>Companion guide hosted on GitHub Pages.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.mobile-menu a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = a.closest('details');
+      if (d) d.removeAttribute('open');
+    });
+  });
+</script>
+</body>
+</html>
